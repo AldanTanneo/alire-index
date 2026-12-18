@@ -1,0 +1,57 @@
+name = "gnat_commons"
+version = "27.0.0"
+provides = ["gnat=27.0.0"]
+description = "The GNAT Commons Ada compiler - Native"
+maintainers = ["César Sagaert <sagaert@adacore.com>"]
+maintainers-logins = ["AldanTanneo"]
+licenses = "GPL-3.0-or-later AND GPL-3.0-or-later WITH GCC-exception-3.1"
+website = "https://github.com/AdaCore/GNAT-Commons-Builds"
+
+auto-gpr-with = false
+
+[configuration]
+disabled = true
+
+[environment."case(os)".linux]
+PATH.prepend = "${CRATE_ROOT}/bin"
+LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib64"
+LD_LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib64"
+LD_RUN_PATH.prepend = "${CRATE_ROOT}/lib64"
+
+[environment."case(os)".windows."case(host-arch)".x86-64]
+PATH.prepend = "${CRATE_ROOT}/bin"
+LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib"
+LD_LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib"
+LD_RUN_PATH.prepend = "${CRATE_ROOT}/lib"
+
+[environment."case(os)".macos]
+PATH.prepend = "${CRATE_ROOT}/bin"
+# keeping this makes the dynamic loader fail to load produced binaries on macOS 26+
+# LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib"
+LD_LIBRARY_PATH.prepend = "${CRATE_ROOT}/lib"
+LD_RUN_PATH.prepend = "${CRATE_ROOT}/lib"
+
+[origin."case(os)".linux."case(host-arch)".x86-64]
+binary = true
+url = "https://github.com/AdaCore/GNAT-Commons-Builds/releases/download/gnat-commons-27.0.0/gnat-x86_64-linux-27.0.0.tar.gz"
+hashes = ["sha256:4fd1f4f239e85d48e54f81ff0da3288cd06fa002a59214d4ac834f1c5f2caa25"]
+
+[origin."case(os)".linux."case(host-arch)".aarch64]
+binary = true
+url = "https://github.com/AdaCore/GNAT-Commons-Builds/releases/download/gnat-commons-27.0.0/gnat-aarch64-linux-27.0.0.tar.gz"
+hashes = ["sha256:45d0b46666acd6e69200af7eb8ae5259e954f0f12fa1fc174de7d39987e921c1"]
+
+[origin."case(os)".macos."case(host-arch)".x86-64]
+binary = true
+url = "https://github.com/AdaCore/GNAT-Commons-Builds/releases/download/gnat-commons-27.0.0/gnat-x86_64-darwin-27.0.0.tar.gz"
+hashes = ["sha256:f5e46e79e14bd9fc5fab3ec9f604c5ba9866693f32aec30e3daf005005b580f0"]
+
+[origin."case(os)".macos."case(host-arch)".aarch64]
+binary = true
+url = "https://github.com/AdaCore/GNAT-Commons-Builds/releases/download/gnat-commons-27.0.0/gnat-aarch64-darwin-27.0.0.tar.gz"
+hashes = ["sha256:dd290d64e17bcdd351bb7eee5e6909de91431fb3ef3681d15f565a7eef7502d8"]
+
+[origin."case(os)".windows."case(host-arch)".x86-64]
+binary = true
+url = "https://github.com/AdaCore/GNAT-Commons-Builds/releases/download/gnat-commons-27.0.0/gnat-x86_64-windows64-27.0.0.tar.gz"
+hashes = ["sha256:a8345fb96146b4248f81ddc3f58e4f15b86f4239d873d08eea39cf6816d6904e"]
